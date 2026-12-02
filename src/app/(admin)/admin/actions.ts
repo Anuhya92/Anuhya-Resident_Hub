@@ -67,15 +67,18 @@ export async function saveLaundrySettings(_: ActionState, f: FormData): Promise<
 
 // Community ------------------------------------------------------------------
 export async function createNotice(_: ActionState, f: FormData): Promise<ActionState> {
+  if ((str(f, "title") || str(f, "title_sv")).length < 3 || !(str(f, "body") || str(f, "body_sv"))) return { ok: false, error: "ERR_REQUIRED" };
   const db = await ctx("community");
   const { data: { user } } = await db.auth.getUser();
   const { error } = await db.from("notices").insert({
-    category: str(f, "category"), title: str(f, "title"), body: str(f, "body"),
+    category: str(f, "category"), title: str(f, "title") || str(f, "title_sv"), title_sv: opt(f, "title_sv"),
+    body: str(f, "body") || str(f, "body_sv"), body_sv: opt(f, "body_sv"),
     important: f.get("important") === "on", pinned: f.get("pinned") === "on", expires_on: opt(f, "expires_on"), created_by: user!.id,
   });
   return error ? fail(error) : done("/admin/community");
 }
 export async function createMeeting(_: ActionState, f: FormData): Promise<ActionState> {
+  if (!(str(f, "title") || str(f, "title_sv")) || !str(f, "location")) return { ok: false, error: "ERR_REQUIRED" };
   const db = await ctx("community");
   const { data: { user } } = await db.auth.getUser();
   // The form sends Stockholm wall-clock time; convert with the database's time zone.
@@ -83,15 +86,18 @@ export async function createMeeting(_: ActionState, f: FormData): Promise<Action
   if (!local) return { ok: false, error: "ERR_REQUIRED" };
   const { data: ts } = await db.rpc("stockholm_to_utc", { p_local: local });
   const { error } = await db.from("meetings").insert({
-    title: str(f, "title"), starts_at: ts ?? local, location: str(f, "location"), agenda: str(f, "agenda"),
+    title: str(f, "title") || str(f, "title_sv"), title_sv: opt(f, "title_sv"), starts_at: ts ?? local, location: str(f, "location"),
+    agenda: str(f, "agenda") || str(f, "agenda_sv"), agenda_sv: opt(f, "agenda_sv"),
     documents_url: opt(f, "documents_url"), created_by: user!.id,
   });
   return error ? fail(error) : done("/admin/community");
 }
 export async function createMinutes(_: ActionState, f: FormData): Promise<ActionState> {
+  if (!(str(f, "title") || str(f, "title_sv")) || !str(f, "held_on")) return { ok: false, error: "ERR_REQUIRED" };
   const db = await ctx("community");
   const { error } = await db.from("meeting_minutes").insert({
-    title: str(f, "title"), summary: str(f, "summary"), file_url: opt(f, "file_url"), held_on: str(f, "held_on"),
+    title: str(f, "title") || str(f, "title_sv"), title_sv: opt(f, "title_sv"), summary: str(f, "summary") || str(f, "summary_sv"), summary_sv: opt(f, "summary_sv"),
+    file_url: opt(f, "file_url"), held_on: str(f, "held_on"),
   });
   return error ? fail(error) : done("/admin/community");
 }

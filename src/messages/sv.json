@@ -7,7 +7,7 @@
     "mainMenu": "Huvudmeny",
     "more": "Mer",
     "openAdmin": "Adminyta",
-    "resident": "Boende",
+    "resident": "Boendevy",
     "sections": {
       "home": "Hem",
       "laundry": "Tvätt",
@@ -683,6 +683,13 @@
     "titleEn": "Rubrik (engelska)",
     "titleSv": "Rubrik (svenska)",
     "bodyEn": "Text (engelska)",
-    "bodySv": "Text (svenska)"
+    "bodySv": "Text (svenska)",
+    "textSv": "Text (svenska)",
+    "textEn": "Text (engelska)",
+    "agendaSv": "Dagordning (svenska)",
+    "agendaEn": "Dagordning (engelska)",
+    "summarySv": "Sammanfattning (svenska)",
+    "summaryEn": "Sammanfattning (engelska)",
+    "bilingualNote": "Fyll i minst ett språk. De boende ser sitt eget språk, annars det andra."
   }
 }

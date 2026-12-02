@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Card, Empty, PageHead } from "@/components/ui/Card";
 import { SectionTabs } from "@/components/shell/SectionTabs";
 import { requireActive } from "@/lib/auth";
+import { pick } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateTime, formatDay } from "@/lib/time";
 import type { Notice } from "@/lib/types";
@@ -33,14 +34,14 @@ export default async function NoticesPage({ searchParams }: { searchParams: Prom
       {notices.length === 0 ? <Empty>{t("noNotices")}</Empty> : (
         <div className="stack">
           {notices.map((n) => (
-            <Card key={n.id} icon="megaphone" note={n.pinned} title={n.title} right={formatDateTime(n.published_at, locale, { day: "numeric", month: "short" })}>
+            <Card key={n.id} icon="megaphone" note={n.pinned} title={pick(locale, n.title, n.title_sv)} right={formatDateTime(n.published_at, locale, { day: "numeric", month: "short" })}>
               <div className="wrap-row">
                 {n.important && <span className="chip bad">{t("important")}</span>}
                 {n.pinned && <span className="chip taken">{t("pinned")}</span>}
                 <span className="chip taken">{t(`categories.${n.category}`)}</span>
                 {n.expires_on && <span className="muted">{t("until", { date: formatDay(n.expires_on, locale) })}</span>}
               </div>
-              <p className="prose-info" style={{ margin: 0 }}>{n.body}</p>
+              <p className="prose-info" style={{ margin: 0 }}>{pick(locale, n.body, n.body_sv)}</p>
             </Card>
           ))}
         </div>

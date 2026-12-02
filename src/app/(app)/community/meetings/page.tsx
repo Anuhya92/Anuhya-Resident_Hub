@@ -3,6 +3,7 @@ import { Card, Empty, PageHead } from "@/components/ui/Card";
 import { SectionTabs } from "@/components/shell/SectionTabs";
 import { ActionForm } from "@/components/ui/ActionForm";
 import { requireActive } from "@/lib/auth";
+import { pick } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/time";
 import type { Meeting } from "@/lib/types";
@@ -26,12 +27,12 @@ export default async function MeetingsPage() {
           {meetings.map((m) => {
             const answer = m.meeting_rsvps?.[0]?.answer;
             return (
-              <Card key={m.id} icon="calendar" title={m.title} right={m.location}>
+              <Card key={m.id} icon="calendar" title={pick(locale, m.title, m.title_sv)} right={m.location}>
                 <div className="big">{formatDateTime(m.starts_at, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}</div>
-                {m.agenda && (
+                {(m.agenda || m.agenda_sv) && (
                   <details>
                     <summary className="link">{t("agenda")}</summary>
-                    <p className="prose-info">{m.agenda}</p>
+                    <p className="prose-info">{pick(locale, m.agenda, m.agenda_sv)}</p>
                   </details>
                 )}
                 {m.documents_url && <a className="link" href={m.documents_url} target="_blank" rel="noreferrer">{t("documents")} ↗</a>}

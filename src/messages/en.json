@@ -7,7 +7,7 @@
     "mainMenu": "Main menu",
     "more": "More",
     "openAdmin": "Admin area",
-    "resident": "Resident",
+    "resident": "Resident view",
     "sections": {
       "home": "Home",
       "laundry": "Laundry",
@@ -683,6 +683,13 @@
     "titleEn": "Title (English)",
     "titleSv": "Title (Swedish)",
     "bodyEn": "Text (English)",
-    "bodySv": "Text (Swedish)"
+    "bodySv": "Text (Swedish)",
+    "textSv": "Text (Swedish)",
+    "textEn": "Text (English)",
+    "agendaSv": "Agenda (Swedish)",
+    "agendaEn": "Agenda (English)",
+    "summarySv": "Summary (Swedish)",
+    "summaryEn": "Summary (English)",
+    "bilingualNote": "Fill in at least one language. Residents see their own language and fall back to the other."
   }
 }

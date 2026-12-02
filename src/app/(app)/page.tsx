@@ -5,6 +5,7 @@ import { HeroArt } from "@/components/HeroArt";
 import { Icon } from "@/components/Icon";
 import { SectionTabs } from "@/components/shell/SectionTabs";
 import { requireActive } from "@/lib/auth";
+import { pick } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
 import { getSetting, getSlots, slotLabel, type BuildingSettings } from "@/lib/data";
 import { formatDateTime, formatDay, minutesNowStockholm, todayStockholm } from "@/lib/time";
@@ -38,6 +39,7 @@ export default async function HomePage() {
   const nextSlot = next ? slots.find((s) => s.id === next.slot_id) : undefined;
   const avail = (availRes.data ?? []) as Availability[];
   const notice = (noticeRes.data?.[0] ?? null) as Notice | null;
+  const noticeBody = notice ? pick(locale, notice.body, notice.body_sv) : "";
   const meeting = (meetingRes.data?.[0] ?? null) as (Meeting & { meeting_rsvps: { answer: string }[] }) | null;
   const fee = feeRes.data?.[0] as { monthly_sek: number } | undefined;
   const machines = (machinesRes.data ?? []) as Machine[];
@@ -115,8 +117,8 @@ export default async function HomePage() {
         <Card icon="megaphone" title={t("buildingNotice")} note right={notice ? formatDateTime(notice.published_at, locale, { day: "numeric", month: "short" }) : undefined}>
           {notice ? (
             <>
-              <h3>{notice.title}</h3>
-              <div className="muted">{notice.body.length > 160 ? notice.body.slice(0, 157) + "…" : notice.body}</div>
+              <h3>{pick(locale, notice.title, notice.title_sv)}</h3>
+              <div className="muted">{noticeBody.length > 160 ? noticeBody.slice(0, 157) + "…" : noticeBody}</div>
             </>
           ) : (
             <div className="muted">{t("noNotices")}</div>
@@ -127,7 +129,7 @@ export default async function HomePage() {
           {meeting ? (
             <>
               <div className="muted">{formatDateTime(meeting.starts_at, locale, { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</div>
-              <h3>{meeting.title}</h3>
+              <h3>{pick(locale, meeting.title, meeting.title_sv)}</h3>
               <div className="muted">{meeting.location}</div>
               <div className="row mt" style={{ gap: 8 }}>
                 <Link className="btn" style={{ flex: 1 }} href="/community/meetings">

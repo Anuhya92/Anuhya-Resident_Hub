@@ -12,9 +12,10 @@ export const ADMIN_SECTIONS: AdminSection[] = [
 /** The signed-in user's profile (cached per request). */
 export const getProfile = cache(async (): Promise<Profile | null> => {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const userId = claimsData?.claims?.sub;
+  if (!userId) return null;
+  const { data } = await supabase.from("profiles").select("*").eq("id", userId).single();
   return (data as Profile) ?? null;
 });
 

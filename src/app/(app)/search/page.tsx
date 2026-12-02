@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Card, Empty, PageHead } from "@/components/ui/Card";
 import { requireActive } from "@/lib/auth";
+import { pick } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
 import type { InfoPage, Meeting, Notice } from "@/lib/types";
 
@@ -17,8 +18,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     const supabase = await createClient();
     const like = `%${q}%`;
     const [a, b, c] = await Promise.all([
-      supabase.from("notices").select("*").or(`title.ilike.${like},body.ilike.${like}`).limit(8),
-      supabase.from("meetings").select("*").or(`title.ilike.${like},agenda.ilike.${like}`).limit(8),
+      supabase.from("notices").select("*").or(`title.ilike.${like},body.ilike.${like},title_sv.ilike.${like},body_sv.ilike.${like}`).limit(8),
+      supabase.from("meetings").select("*").or(`title.ilike.${like},agenda.ilike.${like},title_sv.ilike.${like},agenda_sv.ilike.${like}`).limit(8),
       supabase.from("info_pages").select("*").or(`title_en.ilike.${like},title_sv.ilike.${like},body_en.ilike.${like},body_sv.ilike.${like}`).limit(8),
     ]);
     notices = (a.data ?? []) as Notice[]; meetings = (b.data ?? []) as Meeting[]; pages = (c.data ?? []) as InfoPage[];
@@ -30,12 +31,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       {q.length >= 2 && none && <Empty>{t("none")}</Empty>}
       {notices.length > 0 && (
         <Card icon="megaphone" title={t("notices")}>
-          <div className="list">{notices.map((n) => <Link key={n.id} href="/community" className="li"><div className="grow"><b>{n.title}</b><div className="muted">{n.body.slice(0, 120)}</div></div></Link>)}</div>
+          <div className="list">{notices.map((n) => <Link key={n.id} href="/community" className="li"><div className="grow"><b>{pick(locale, n.title, n.title_sv)}</b><div className="muted">{pick(locale, n.body, n.body_sv).slice(0, 120)}</div></div></Link>)}</div>
         </Card>
       )}
       {meetings.length > 0 && (
         <Card icon="calendar" title={t("meetings")}>
-          <div className="list">{meetings.map((m) => <Link key={m.id} href="/community/meetings" className="li"><div className="grow"><b>{m.title}</b><div className="muted">{m.location}</div></div></Link>)}</div>
+          <div className="list">{meetings.map((m) => <Link key={m.id} href="/community/meetings" className="li"><div className="grow"><b>{pick(locale, m.title, m.title_sv)}</b><div className="muted">{m.location}</div></div></Link>)}</div>
         </Card>
       )}
       {pages.length > 0 && (

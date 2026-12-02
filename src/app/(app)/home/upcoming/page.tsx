@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Card, Empty, PageHead } from "@/components/ui/Card";
 import { SectionTabs } from "@/components/shell/SectionTabs";
 import { requireActive } from "@/lib/auth";
+import { pick } from "@/lib/content";
 import { createClient } from "@/lib/supabase/server";
 import { getSlots, slotLabel } from "@/lib/data";
 import { formatDateTime, formatDay, todayStockholm } from "@/lib/time";
@@ -30,7 +31,7 @@ export default async function UpcomingPage() {
     items.push({ when: `${formatDay(x.date, locale)} · ${slotLabel(s)}`, sort: `${x.date}T${s.start_time}`, title: t("laundryTime"), sub: x.code, href: "/laundry/bookings", icon: "laundry" });
   }
   for (const x of (m ?? []) as Meeting[]) {
-    items.push({ when: formatDateTime(x.starts_at, locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), sort: new Date(x.starts_at).toISOString(), title: x.title, sub: x.location, href: "/community/meetings", icon: "community" });
+    items.push({ when: formatDateTime(x.starts_at, locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), sort: new Date(x.starts_at).toISOString(), title: pick(locale, x.title, x.title_sv), sub: x.location, href: "/community/meetings", icon: "community" });
   }
   for (const x of (blocks ?? []) as { date: string; slot_id: number | null; reason: string }[]) {
     const s = x.slot_id ? slots.find((y) => y.id === x.slot_id) : null;
