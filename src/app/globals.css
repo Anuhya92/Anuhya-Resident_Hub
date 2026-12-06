@@ -1,9 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 
-/* Resident Hub design system: clean white surfaces, soft purple accent (#5B3FA0),
-   pale lavender highlights (#F6F3FC), light grey page (#F8F9FA), dark purple admin menu (#241B3A).
-   Dark mode follows the phone's setting. */
+ 
 @layer base {
   /* Layout: app shell — light side menu (desktop) / bottom tab bar (phone), card dashboard, section pages with sub-tabs */
   :root {
@@ -494,6 +492,18 @@
     gap: 6px;
     overflow-x: auto;
     padding-bottom: 2px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .days {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .days::-webkit-scrollbar {
+    display: none;
   }
   .tabs button {
     all: unset;
