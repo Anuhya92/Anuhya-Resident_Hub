@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 
- 
 @layer base {
   /* Layout: app shell — light side menu (desktop) / bottom tab bar (phone), card dashboard, section pages with sub-tabs */
   :root {
@@ -489,14 +488,9 @@
   /* sub tabs */
   .tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    overflow-x: auto;
     padding-bottom: 2px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .tabs::-webkit-scrollbar {
-    display: none;
   }
   .days {
     scrollbar-width: none;
