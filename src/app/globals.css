@@ -50,53 +50,6 @@
       "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI",
       sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #121016;
-      --surface: #1b1822;
-      --ink: #ece9f2;
-      --muted: #a39db0;
-      --line: #2e2938;
-      --line-soft: #25212d;
-      --brand: #7b5cc9;
-      --brand-ink: #ffffff;
-      --brand-soft: #2a2240;
-      --link: #bba6ef;
-      --side: #17141e;
-      --side-ink: #e6e1f0;
-      --side-muted: #9d95ae;
-      --side-active-bg: #2f2547;
-      --side-active-ink: #ffffff;
-      --side-line: #2e2938;
-      --admin-side: #0f0c15;
-      --admin-accent: #f0c46a;
-      --notice: #221c30;
-      --notice-line: #3a2f52;
-      --hero-a: #2a2147;
-      --hero-b: #1b1822;
-      --hero-building: #3d3166;
-      --hero-building-2: #4a3c7a;
-      --hero-window: #5a4c8a;
-      --hero-lit: #ffd98a;
-      --hero-tree: #3f6b55;
-      --hero-trunk: #6b5a4b;
-      --hero-sun: #f3e7c4;
-      --hero-cloud: #3a3256;
-      --hero-ground: #2a2340;
-      --free-bg: #173326;
-      --free: #7fd3a1;
-      --yours-bg: #3a2e12;
-      --yours: #f0c46a;
-      --taken-bg: #252c33;
-      --taken: #a5afb9;
-      --closed: #f0c46a;
-      --danger: #ff8a7f;
-      --danger-bg: #3a1c1a;
-      --ok: #7fd3a1;
-      --shadow: none;
-      color-scheme: dark;
-    }
-  }
   :root[data-theme="dark"] {
     --bg: #121016;
     --surface: #1b1822;
@@ -198,7 +151,7 @@
     height: 100vh;
     overflow-y: auto;
   }
-  .side {
+  .app.admin .side {
     background: var(--admin-side);
     --side-ink: #ece8f6;
     --side-muted: #b3a8cf;
@@ -959,6 +912,7 @@
     min-width: 0;
   }
   .hero-card {
+    min-height: 290px;
     --ink: #ffffff;
     --muted: #d9ccf7;
     --hero-building: #d8ccf2;
@@ -985,10 +939,19 @@
   }
   .hero-txt h1 {
     margin: 0;
+    font-weight: 700;
+    font-size: 38px;
+    letter-spacing: -0.7px;
   }
   .hero-txt .lead {
     font-size: 15px;
     color: #e7defa;
+  }
+  .home-booking .big {
+    font-size: 26px;
+  }
+  .home-for-you .ch h2 {
+    font-size: 22px !important;
   }
   .hero-art {
     width: 100%;

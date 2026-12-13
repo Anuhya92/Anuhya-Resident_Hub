@@ -52,27 +52,14 @@ export function Sidebar({ mode, buildingName, adminSections, userLine }: Props) 
       <Logo />
       <div className="brf">{buildingName}</div>
       <nav className="nav">
-        {SECTIONS.map((s) => {
+        {SECTIONS.filter((s) => s.id !== "fees").map((s) => {
           const open = current === s.id;
           return (
             <div key={s.id}>
-              <Link href={s.pages[0][0]} className={open ? "on" : ""} aria-expanded={open}>
+              <Link href={s.pages[0][0]} className={open ? "on" : ""} aria-current={open ? "page" : undefined}>
                 <Icon name={s.icon} />
-                {t(`sections.${s.id}`)}
-                <span className="chev" aria-hidden>{open ? "▾" : "▸"}</span>
+                {s.id === "community" ? t("sidebarAnnouncements") : s.id === "messages" ? t("sidebarChatRoom") : t(`sections.${s.id}`)}
               </Link>
-              {open && (
-                <div className="sub">
-                  {s.pages.map(([href, key]) => {
-                    const on = path === href || (href !== "/" && href !== s.pages[0][0] && path.startsWith(href + "/"));
-                    return (
-                      <Link key={href} href={href} className={on ? "on" : ""} aria-current={on ? "page" : undefined}>
-                        {t(`pages.${key}`)}
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
             </div>
           );
         })}
@@ -93,7 +80,7 @@ export function Sidebar({ mode, buildingName, adminSections, userLine }: Props) 
 export function Logo() {
   return (
     <div className="logo">
-      <Icon name="building" size={28} />
+      <Icon name="home" size={28} />
       <span>
         Resident
         <br />

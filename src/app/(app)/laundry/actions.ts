@@ -29,6 +29,22 @@ export async function cancelBooking(_: ActionState, formData: FormData): Promise
   return { ok: true, message: t("cancelled") };
 }
 
+export async function rescheduleBooking(_: ActionState, formData: FormData): Promise<ActionState> {
+  const booking = String(formData.get("booking_id") ?? "");
+  const date = String(formData.get("date") ?? "");
+  const slot = Number(formData.get("slot"));
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("reschedule_booking", {
+    p_booking: booking,
+    p_date: date,
+    p_slot: slot,
+  });
+  if (error) return { ok: false, error: errorKey(error.message) };
+  refresh();
+  const t = await getTranslations("laundry");
+  return { ok: true, message: t("rescheduled", { code: (data as { code: string }).code }) };
+}
+
 export async function checkIn(): Promise<ActionState> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("check_in");

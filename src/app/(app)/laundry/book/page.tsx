@@ -8,11 +8,11 @@ import { createClient } from "@/lib/supabase/server";
 import { getLaundryRules, getSlots, slotLabel } from "@/lib/data";
 import { addDays, countInWeek, formatDay, todayStockholm, weekStart } from "@/lib/time";
 import type { Availability, Booking } from "@/lib/types";
-import { bookSlot } from "../actions";
+import { bookSlot, rescheduleBooking } from "../actions";
 
 export const metadata = { title: "Book a slot" };
 
-export default async function BookPage({ searchParams }: { searchParams: Promise<{ day?: string }> }) {
+export default async function BookPage({ searchParams }: { searchParams: Promise<{ day?: string; change?: string }> }) {
   await requireActive();
   const t = await getTranslations("laundry");
   const locale = await getLocale();
@@ -20,29 +20,35 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   const today = todayStockholm();
   const [slots, rules] = await Promise.all([getSlots(), getLaundryRules()]);
   const last = addDays(today, rules.days_ahead);
-  const { day: dayParam } = await searchParams;
+  const { day: dayParam, change: changeId } = await searchParams;
   const day = dayParam && /^\d{4}-\d{2}-\d{2}$/.test(dayParam) && dayParam >= today && dayParam <= last ? dayParam : today;
+
+  const { data: changeRow } = changeId
+    ? await supabase.from("bookings").select("*").eq("id", changeId).eq("status", "active").is("checked_in_at", null).maybeSingle()
+    : { data: null };
+  const changeBooking = (changeRow ?? null) as Booking | null;
 
   const ws = weekStart(day);
   const [{ data: avail }, { data: mine }] = await Promise.all([
     supabase.rpc("slot_availability", { p_from: today, p_to: last }),
-    supabase.from("bookings").select("date, status").in("status", ["active", "completed", "no_show"]).gte("date", ws).lt("date", addDays(ws, 7)),
+    supabase.from("bookings").select("id, date, status").in("status", ["active", "completed", "no_show"]).gte("date", ws).lt("date", addDays(ws, 7)),
   ]);
   const a = (avail ?? []) as Availability[];
-  const usedThisWeek = countInWeek(((mine ?? []) as Pick<Booking, "date">[]).map((b) => b.date), day);
+  const myBookings = (mine ?? []) as Pick<Booking, "id" | "date" | "status">[];
+  const usedThisWeek = countInWeek(myBookings.map((b) => b.date), day) - (changeBooking && changeBooking.date >= ws && changeBooking.date < addDays(ws, 7) ? 1 : 0);
   const days = Array.from({ length: rules.days_ahead + 1 }, (_, i) => addDays(today, i));
-  const hasToday = a.some((x) => x.day === day && x.state === "yours");
+  const hasToday = a.some((x) => x.day === day && x.state === "yours" && x.booking_id !== changeBooking?.id);
 
   return (
     <>
-      <PageHead title={t("bookTitle")} sub={t("bookSub")} />
+      <PageHead title={changeBooking ? t("modifyTitle") : t("bookTitle")} sub={changeBooking ? t("modifySub") : t("bookSub")} />
       <SectionTabs />
       <nav className="days" aria-label={t("chooseDay")}>
         {days.map((d) => {
           const free = a.filter((x) => x.day === d && x.state === "free").length;
           const [, , dd] = d.split("-");
           return (
-            <Link key={d} href={`/laundry/book?day=${d}`} className={`day${d === day ? " on" : ""}`} aria-current={d === day ? "date" : undefined} scroll={false}
+            <Link key={d} href={`/laundry/book?${changeBooking ? `change=${changeBooking.id}&` : ""}day=${d}`} className={`day${d === day ? " on" : ""}`} aria-current={d === day ? "date" : undefined} scroll={false}
               aria-label={`${formatDay(d, locale, { weekday: "long", day: "numeric", month: "long" })}, ${t("freeCount", { n: free })}`}>
               <span>{formatDay(d, locale, { weekday: "short" })}</span>
               <b>{Number(dd)}</b>
@@ -68,14 +74,15 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
               </div>
               <span className="muted">{locale === "sv" ? s.name_sv : s.name_en}</span>
               {st === "free" && (
-                <ActionForm action={bookSlot} className="stack">
+                <ActionForm action={changeBooking ? rescheduleBooking : bookSlot} className="stack">
+                  {changeBooking && <input type="hidden" name="booking_id" value={changeBooking.id} />}
                   <input type="hidden" name="date" value={day} />
                   <input type="hidden" name="slot" value={s.id} />
-                  <SubmitButton className="btn full" pendingText={t("booking")}>{t("bookThis")}</SubmitButton>
+                  <SubmitButton className="btn full" pendingText={t("booking")}>{changeBooking ? t("changeToThis") : t("bookThis")}</SubmitButton>
                   {!canBook && <span className="muted">{hasToday ? t("ruleDay") : usedThisWeek >= rules.per_week ? t("weekFull") : ""}</span>}
                 </ActionForm>
               )}
-              {st === "yours" && <Link className="btn s full" href="/laundry/bookings">{t("viewBooking")}</Link>}
+              {st === "yours" && <span className="muted">{x?.booking_id === changeBooking?.id ? t("currentBooking") : t("viewBooking")}</span>}
               {st === "closed" && <span className="muted">{t("closedHint")}</span>}
               {st === "taken" && <span className="muted">{t("takenHint")}</span>}
             </div>

@@ -44,10 +44,13 @@ export default async function MyBookings() {
                     <div className="muted">{t("bookingId")}: <span className="kbd">{b.code}</span>{b.checked_in_at ? ` · ${t("checkedInShort")}` : ""}</div>
                   </div>
                   {cancellable ? (
-                    <ActionForm action={cancelBooking} className="inline-form">
-                      <input type="hidden" name="id" value={b.id} />
-                      <SubmitButton className="btn d sm">{t("cancel")}</SubmitButton>
-                    </ActionForm>
+                    <>
+                      <Link className="btn s sm" href={`/laundry/book?change=${b.id}&day=${b.date}`}>{t("modify")}</Link>
+                      <ActionForm action={cancelBooking} className="inline-form">
+                        <input type="hidden" name="id" value={b.id} />
+                        <SubmitButton className="btn d sm">{t("cancel")}</SubmitButton>
+                      </ActionForm>
+                    </>
                   ) : (
                     <span className="muted">{t("tooLateToCancel", { hours: rules.cancel_hours })}</span>
                   )}

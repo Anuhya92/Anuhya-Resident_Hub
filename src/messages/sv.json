@@ -8,6 +8,8 @@
     "more": "Mer",
     "openAdmin": "Adminyta",
     "resident": "Boendevy",
+    "sidebarAnnouncements": "Meddelandeforum",
+    "sidebarChatRoom": "Chattrum",
     "sections": {
       "home": "Hem",
       "laundry": "Tvätt",
@@ -138,6 +140,19 @@
   },
   "home": {
     "flat": "Lägenhet {flat}",
+    "todayLabel": "I dag",
+    "welcomeTagline": "Ett hus. En gemenskap.",
+    "nextLaundryTime": "Din nästa tvättid",
+    "nothingBooked": "Ingen tid bokad",
+    "checkInOrCancel": "Checka in eller avboka",
+    "bookAnother": "Boka en till",
+    "forYou": "För dig",
+    "importantNotice": "Viktigt anslag",
+    "read": "Läs",
+    "rsvpPending": "Din lägenhet har inte svarat ännu",
+    "reply": "Svara",
+    "nothingForYou": "Du är helt uppdaterad.",
+    "machinesOut": "{machines} ur funktion.",
     "heroLabel": "Illustration av huset med lägenhet {flat} markerad",
     "greetingMorning": "God morgon",
     "greetingDay": "Hej",
@@ -202,6 +217,12 @@
     "notifications": "Notisinställningar"
   },
   "laundry": {
+    "modify": "Ändra",
+    "modifyTitle": "Ändra din tvättbokning",
+    "modifySub": "Välj ett nytt datum och en ny tid. Din nuvarande bokning ersätts när den nya tiden har bekräftats.",
+    "changeToThis": "Byt till den här tiden",
+    "currentBooking": "Nuvarande bokning",
+    "rescheduled": "Bokningen har ändrats. Nytt boknings-ID: {code}.",
     "title": "Tvätt",
     "sub": "Boka tvättstugan och se vad som är ledigt.",
     "state": {

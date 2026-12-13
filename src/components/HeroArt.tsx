@@ -32,9 +32,9 @@ export function HeroArt({ flat, label }: { flat: number | null; label: string })
       {flat !== null && pos >= 0 && floor >= 1 && (
         <>
           <rect className="hl" x={myX} y={myY} width={18} height={13} rx={2} stroke="var(--brand)" strokeWidth={2} />
-          <g transform={`translate(${pillLeft ? 68 : 300} ${myY - 4})`}>
-            <rect className="hbr" x={0} y={0} width={60} height={20} rx={10} />
-            <text x={30} y={14} textAnchor="middle" fontSize={11} fontWeight={700} fill="#fff" fontFamily="Inter Variable, Inter, sans-serif">{flat}</text>
+          <g transform={`translate(${pillLeft ? 60 : 292} ${myY - 4})`}>
+            <rect className="hbr" x={0} y={0} width={78} height={20} rx={10} />
+            <text x={39} y={14} textAnchor="middle" fontSize={10} fontWeight={700} fill="#fff" fontFamily="Inter Variable, Inter, sans-serif">Flat {flat}</text>
           </g>
           <path d={pillLeft ? `M128 ${myY + 6}H${myX - 2}` : `M${myX + 20} ${myY + 6}H300`} stroke="var(--brand)" strokeWidth={1.5} fill="none" />
         </>

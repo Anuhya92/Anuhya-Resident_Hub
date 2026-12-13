@@ -8,6 +8,8 @@
     "more": "More",
     "openAdmin": "Admin area",
     "resident": "Resident view",
+    "sidebarAnnouncements": "Announcements",
+    "sidebarChatRoom": "Chat Room",
     "sections": {
       "home": "Home",
       "laundry": "Laundry",
@@ -138,6 +140,19 @@
   },
   "home": {
     "flat": "Flat {flat}",
+    "todayLabel": "Today",
+    "welcomeTagline": "One building. One connected community.",
+    "nextLaundryTime": "Your next laundry time",
+    "nothingBooked": "Nothing booked",
+    "checkInOrCancel": "Check in or cancel",
+    "bookAnother": "Book another",
+    "forYou": "For you",
+    "importantNotice": "Important notice",
+    "read": "Read",
+    "rsvpPending": "Your flat has not answered yet",
+    "reply": "Reply",
+    "nothingForYou": "You’re all caught up.",
+    "machinesOut": "{machines} out of order.",
     "heroLabel": "Illustration of the building with flat {flat} highlighted",
     "greetingMorning": "Good morning",
     "greetingDay": "Good day",
@@ -202,6 +217,12 @@
     "notifications": "Notification settings"
   },
   "laundry": {
+    "modify": "Modify",
+    "modifyTitle": "Change your laundry booking",
+    "modifySub": "Choose a new date and time. Your current booking will be replaced after the new time is confirmed.",
+    "changeToThis": "Change to this time",
+    "currentBooking": "Current booking",
+    "rescheduled": "Your booking was changed. New booking ID: {code}.",
     "title": "Laundry",
     "sub": "Book the laundry room and see what is free.",
     "state": {
