@@ -77,7 +77,7 @@ export async function resetPassword(_: ActionState, formData: FormData): Promise
   const email = String(formData.get("email") ?? "").trim();
   if (!email) return { ok: false, error: "ERR_EMAIL" };
   const supabase = await createClient();
-  await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${env.appUrl()}/auth/callback?next=/settings/account` });
+  await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${env.appUrl()}/auth/callback?next=/settings` });
   const t = await getTranslations("auth");
   return { ok: true, message: t("resetSent") };
 }

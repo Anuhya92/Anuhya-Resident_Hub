@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components/Icon";
-import { sectionForPath } from "@/lib/nav";
+import { SECTIONS, sectionForPath } from "@/lib/nav";
 
 /** Phone bottom bar: Home, Laundry, Community, Messages, More (or the admin equivalents). */
 export function TabBar({ mode }: { mode: "resident" | "admin" }) {
@@ -22,8 +22,8 @@ export function TabBar({ mode }: { mode: "resident" | "admin" }) {
   }
   const sec = sectionForPath(path);
   const main = ["home", "laundry", "community", "messages"] as const;
-  const hrefs = { home: "/", laundry: "/laundry", community: "/community", messages: "/messages" };
-  const items: { href: string; icon: string; label: string; on: boolean }[] = main.map((id) => ({ href: hrefs[id], icon: id, label: id === "messages" ? t("chat") : t(`sections.${id}`), on: sec === id && path !== "/more" }));
+  const hrefs = { home: "/", laundry: "/laundry/book", community: "/community", messages: "/messages" };
+  const items: { href: string; icon: string; label: string; on: boolean }[] = main.map((id) => ({ href: hrefs[id], icon: SECTIONS.find((x) => x.id === id)!.icon, label: id === "messages" ? t("chat") : t(`sections.${id}`), on: sec === id && path !== "/more" }));
   items.push({ href: "/more", icon: "more", label: t("more"), on: path === "/more" || !(main as readonly string[]).includes(sec) });
   return <Bar items={items} />;
 }

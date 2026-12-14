@@ -15,30 +15,30 @@ async function me() {
   return { supabase, profile: data as { id: string; flat_id: number | null; role: string; status: string } };
 }
 
-/** Starts a conversation with one or more flats (and optionally the board). Only flat numbers are shown. */
+/** Starts a private direct message to one flat or to the board. Only flat numbers are shown. */
 export async function startChat(_: ActionState, formData: FormData): Promise<ActionState> {
   const topic = String(formData.get("topic"));
-  const subject = String(formData.get("subject") ?? "").trim().slice(0, 120);
   const body = String(formData.get("body") ?? "").trim();
-  const includesBoard = formData.get("board") === "on";
-  const targets = String(formData.get("flats") ?? "")
-    .split(/[\s,;]+/).map(Number).filter((n) => VALID_FLATS.has(n));
+  const to = String(formData.get("to") ?? "");
+  const toBoard = to === "board";
+  const target = Number(to);
   if (!TOPICS.includes(topic as (typeof TOPICS)[number])) return { ok: false, error: "ERR_TOPIC" };
   if (body.length < 1) return { ok: false, error: "ERR_MESSAGE" };
+  if (body.length > 2000) return { ok: false, error: "ERR_TOO_LONG" };
+  if (!toBoard && !VALID_FLATS.has(target)) return { ok: false, error: "ERR_CHAT_TARGET" };
   const { supabase, profile } = await me();
   if (!profile.flat_id) return { ok: false, error: "ERR_NOT_ACTIVE" };
-  const flats = Array.from(new Set([profile.flat_id, ...targets]));
-  if (flats.length < 2 && !includesBoard) return { ok: false, error: "ERR_CHAT_TARGET" };
+  if (!toBoard && target === profile.flat_id) return { ok: false, error: "ERR_CHAT_TARGET" };
 
   const { data: room, error } = await supabase
     .from("chat_rooms")
-    .insert({ topic, subject, flat_ids: flats, includes_board: includesBoard, created_by: profile.id })
+    .insert({ topic, subject: "", flat_ids: toBoard ? [profile.flat_id] : [profile.flat_id, target], includes_board: toBoard, created_by: profile.id })
     .select("id").single();
   if (error || !room) return { ok: false, error: errorKey(error?.message) };
   const { error: e2 } = await supabase.from("chat_messages").insert({ room_id: room.id, sender_id: profile.id, sender_flat: profile.flat_id, body });
   if (e2) return { ok: false, error: errorKey(e2.message) };
   revalidatePath("/messages");
-  redirect(`/messages/${room.id}`);
+  redirect(`/messages?dm=${room.id}`);
 }
 
 export async function sendMessage(_: ActionState, formData: FormData): Promise<ActionState> {
@@ -52,7 +52,7 @@ export async function sendMessage(_: ActionState, formData: FormData): Promise<A
     room_id: roomId, sender_id: profile.id, sender_flat: asBoard ? null : profile.flat_id, body,
   });
   if (error) return { ok: false, error: errorKey(error.message) };
-  revalidatePath(`/messages/${roomId}`);
+  revalidatePath("/messages");
   return { ok: true, at: Date.now() };
 }
 
@@ -62,6 +62,26 @@ export async function setRoomStatus(_: ActionState, formData: FormData): Promise
   const supabase = await createClient();
   const { error } = await supabase.from("chat_rooms").update({ status }).eq("id", roomId);
   if (error) return { ok: false, error: errorKey(error.message) };
-  revalidatePath("/messages", "layout");
+  revalidatePath("/messages");
+  return { ok: true };
+}
+
+/** Pins or unpins a message in the building chat. The database allows admins only. */
+export async function pinMessage(_: ActionState, formData: FormData): Promise<ActionState> {
+  const id = String(formData.get("id"));
+  const pinned = formData.get("pin") === "1";
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("pin_message", { p_id: id, p_pinned: pinned });
+  if (error) return { ok: false, error: errorKey(error.message) };
+  revalidatePath("/messages");
+  return { ok: true };
+}
+
+/** A flat in a direct message reports it, so the board can read it too. */
+export async function reportRoom(_: ActionState, formData: FormData): Promise<ActionState> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("report_room", { p_room: String(formData.get("room_id")) });
+  if (error) return { ok: false, error: errorKey(error.message) };
+  revalidatePath("/messages");
   return { ok: true };
 }

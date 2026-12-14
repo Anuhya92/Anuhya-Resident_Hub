@@ -11,11 +11,11 @@
     "sections": {
       "home": "Hem",
       "laundry": "Tvätt",
-      "community": "Gemenskap",
+      "community": "Anslag",
       "messages": "Meddelanden",
-      "people": "Personer & kontakter",
-      "fees": "Avgifter",
-      "information": "Information",
+      "people": "Kontakter",
+      "fees": "Avgift",
+      "information": "Om huset",
       "settings": "Inställningar"
     },
     "pages": {
@@ -34,7 +34,6 @@
       "meetings": "Möten",
       "minutes": "Protokoll",
       "flatChat": "Lägenhetschatt",
-      "myConversations": "Mina konversationer",
       "directory": "Boende",
       "board": "Styrelsen",
       "otherContacts": "Kontakter",
@@ -48,7 +47,11 @@
       "appQr": "Appen & QR-kod",
       "language": "Språk",
       "notifications": "Notiser",
-      "account": "Konto"
+      "account": "Konto",
+      "chatRoom": "Chattrum",
+      "contacts": "Kontakter",
+      "residents": "Boende",
+      "scanQr": "Skanna QR"
     }
   },
   "roles": {
@@ -199,7 +202,24 @@
     "checkIn": "Checka in",
     "meetings": "Möten",
     "emergency": "Akutnummer",
-    "notifications": "Notisinställningar"
+    "notifications": "Notisinställningar",
+    "tagline": "Ett hus. En sammanhållen gemenskap.",
+    "nextLaundry": "Din nästa tvättid",
+    "today": "Idag",
+    "nothingBooked": "Inget bokat",
+    "outOfOrder": "{names} är ur funktion.",
+    "checkInOrCancel": "Checka in eller avboka",
+    "bookAnother": "Boka en till",
+    "bookTime": "Boka en tid",
+    "forYou": "För dig",
+    "importantNotice": "Viktigt anslag · {date}",
+    "read": "Läs",
+    "notAnswered": "Din lägenhet har inte svarat än",
+    "reply": "Svara",
+    "newMessageFrom": "Nytt meddelande från {who}",
+    "theBoard": "styrelsen",
+    "open": "Öppna",
+    "nothingForYou": "Inget behöver din uppmärksamhet just nu."
   },
   "laundry": {
     "title": "Tvätt",
@@ -340,20 +360,30 @@
     "minutesTitle": "Mötesprotokoll",
     "minutesSub": "Beslut från tidigare möten.",
     "noMinutes": "Inga protokoll publicerade.",
-    "openMinutes": "Öppna dokumentet"
+    "openMinutes": "Öppna dokumentet",
+    "pageTitle": "Anslag",
+    "pageSub": "Anslag, möten och protokoll"
   },
   "messages": {
-    "title": "Lägenhetschatt",
-    "sub": "Prata med grannarna. Bara lägenhetsnummer visas, aldrig namn.",
-    "openRooms": "Öppna konversationer",
-    "newChat": "Ny konversation",
-    "noRooms": "Inga konversationer ännu.",
-    "privacyNote": "Meddelanden syns bara för lägenheterna i konversationen, och för styrelsen om den togs med.",
+    "title": "Chattrum",
+    "sub": "Ett chattrum för hela huset. Bara lägenhetsnummer visas, aldrig namn.",
+    "railLabel": "Kanaler och direktmeddelanden",
+    "channels": "Kanaler",
+    "directMessages": "Direktmeddelanden",
+    "newDm": "Nytt direktmeddelande",
+    "newTitle": "Nytt direktmeddelande",
+    "to": "Till",
+    "topic": "Ämne",
+    "floor": "Våning {floor}",
     "flat": "Lägenhet {flat}",
     "board": "Styrelsen",
-    "removed": "Meddelandet är borttaget",
-    "resolved": "Löst",
-    "open": "Öppen",
+    "theBoard": "styrelsen",
+    "message": "Meddelande",
+    "messagePlaceholder": "Skriv vänligt och kort.",
+    "sendMessage": "Skicka meddelande",
+    "send": "Skicka",
+    "cancel": "Avbryt",
+    "privacyNote": "Direktmeddelanden är privata. Bara lägenheterna i dem kan läsa dem, tills någon av er anmäler samtalet till styrelsen.",
     "topics": {
       "water_leak": "Vattenläcka",
       "noise": "Störning",
@@ -362,31 +392,45 @@
       "laundry": "Tvätt",
       "other": "Övrigt"
     },
-    "conversationsTitle": "Mina konversationer",
-    "conversationsSub": "Allt som din lägenhet deltar i.",
-    "newTitle": "Ny konversation",
-    "newSub": "Starta en chatt med en annan lägenhet eller styrelsen.",
-    "topic": "Ämne",
-    "chooseTopic": "Välj ämne",
-    "toFlats": "Lägenhet att prata med",
-    "noFlat": "Ingen särskild lägenhet",
-    "floor": "Våning {floor}",
-    "includeBoard": "Ta med styrelsen",
-    "subject": "Rubrik (valfritt)",
-    "subjectPlaceholder": "Till exempel: Buller efter 22.00",
-    "message": "Meddelande",
-    "messagePlaceholder": "Skriv vänligt och kort.",
-    "send": "Skicka",
-    "howItWorks": "Så fungerar det",
-    "how1": "Du skriver som lägenhet {flat}. Ditt namn visas inte.",
-    "how2": "Alla som bor i lägenheten ser konversationen.",
-    "how3": "Var vänlig. Styrelsen kan dölja meddelanden som bryter mot reglerna.",
-    "how4": "Vid akut fara, ring 112 istället.",
-    "writeReply": "Skriv ett svar…",
-    "sendAsBoard": "Skicka som styrelsen",
-    "allConversations": "Alla konversationer",
+    "privateTopic": "Privat · {topic}",
     "markResolved": "Markera som löst",
-    "reopen": "Öppna igen"
+    "resolved": "Löst",
+    "open": "Öppen",
+    "removed": "Meddelandet är borttaget",
+    "you": "du",
+    "adminTag": "Admin",
+    "pinned": "Fäst",
+    "pin": "Fäst",
+    "unpin": "Lossa",
+    "pinnedMessages": "Fästa",
+    "nothingPinned": "Inget är fäst i den här kanalen än.",
+    "usePin": "Använd Fäst bredvid ett meddelande.",
+    "jump": "Hoppa till meddelandet",
+    "close": "Stäng",
+    "members": "Medlemmar",
+    "admins": "Administratörer",
+    "residents": "Boende",
+    "today": "Idag",
+    "yesterday": "Igår",
+    "chatLabel": "Chattmeddelanden",
+    "noMessages": "Inga meddelanden än. Starta samtalet.",
+    "noChannels": "Inga kanaler än.",
+    "messageTo": "Skriv till {name}",
+    "messageChannel": "Skriv i #{channel}",
+    "dmNote": "Bara du och {who} kan läsa det här.",
+    "dmBoardNote": "En lägenhet skickade detta till styrelsen. Bara den lägenheten och styrelsen kan läsa det.",
+    "reportToBoard": "Anmäl till styrelsen",
+    "reported": "Du har anmält det, så styrelsen kan också läsa det.",
+    "channelNote": "Alla i huset kan läsa och skriva här. Bara administratörer kan fästa.",
+    "newChat": "Nytt direktmeddelande",
+    "buildingTitle": "Chattrum",
+    "channelTopics": {
+      "general": "Allt om huset",
+      "water-leaks": "Läckor och fukt. Akuta fel: ring 070-174 06 95",
+      "noise": "Buller, renoveringar och tysta timmar",
+      "parking": "Besöksplatser, tillstånd och cyklar",
+      "lost-and-found": "Har du tappat eller hittat något?"
+    }
   },
   "people": {
     "directoryTitle": "Boende",
@@ -407,7 +451,9 @@
     "noContacts": "Inga kontakter tillagda ännu.",
     "emergencyTitle": "Akut",
     "emergencySub": "Vem du ringer när något är akut.",
-    "emergencyBanner": "Vid livsfara, ring 112 först."
+    "emergencyBanner": "Vid livsfara, ring 112 först.",
+    "pageTitle": "Kontakter",
+    "pageSub": "Vem du ringer"
   },
   "fees": {
     "title": "Månadsavgift",
@@ -459,7 +505,9 @@
     "whenToContact": "När du kontaktar kassören",
     "contact1": "Du tycker att beloppet är fel.",
     "contact2": "Du vill byta till autogiro.",
-    "contact3": "Du har en fråga om en betalning."
+    "contact3": "Du har en fråga om en betalning.",
+    "pageTitle": "Avgift",
+    "pageSub": "Din avgift och hur du betalar"
   },
   "information": {
     "rulesTitle": "Regler",
@@ -482,7 +530,9 @@
     "ios2": "Tryck på dela-knappen.",
     "ios3": "Välj ”Lägg till på hemskärmen”.",
     "android1": "Öppna appen i Chrome.",
-    "android2": "Tryck på menyn och välj ”Installera app”."
+    "android2": "Tryck på menyn och välj ”Installera app”.",
+    "pageTitle": "Om huset",
+    "pageSub": "Regler och praktisk information"
   },
   "search": {
     "title": "Sök",
@@ -533,20 +583,23 @@
     "reminder": "Påminnelse om tvättid",
     "noReminder": "Ingen påminnelse",
     "minutesBefore": "{n} minuter före",
-    "quietHours": "Ingen push på natten (22.00–07.00)"
+    "quietHours": "Ingen push på natten (22.00–07.00)",
+    "pageTitle": "Inställningar",
+    "pageSub": "Språk, ditt konto och aviseringar"
   },
   "admin": {
     "nav": {
       "dashboard": "Översikt",
       "residents": "Boende",
       "laundry": "Tvätt",
-      "community": "Gemenskap",
+      "community": "Anslag",
       "machines": "Maskiner",
       "messages": "Meddelanden",
       "fees": "Avgifter",
       "contacts": "Kontakter",
       "notifications": "Notiser",
-      "system": "System"
+      "system": "System",
+      "settings": "Inställningar"
     },
     "saved": "Sparat.",
     "none": "Inget här ännu.",
@@ -639,7 +692,7 @@
     "reports": "Felanmälningar",
     "addMachine": "Lägg till maskin",
     "messagesTitle": "Meddelanden",
-    "messagesSub": "Moderera konversationer. Dolda meddelanden visas som borttagna.",
+    "messagesSub": "Fästa meddelanden och samtal som boende har anmält.",
     "feesTitle": "Avgifter",
     "feesSub": "Taxor och betalningsuppgifter. Betalningsuppgifter är bara för kassören.",
     "rates": "Taxor",
@@ -690,6 +743,13 @@
     "agendaEn": "Dagordning (engelska)",
     "summarySv": "Sammanfattning (svenska)",
     "summaryEn": "Sammanfattning (engelska)",
-    "bilingualNote": "Fyll i minst ett språk. De boende ser sitt eget språk, annars det andra."
+    "bilingualNote": "Fyll i minst ett språk. De boende ser sitt eget språk, annars det andra.",
+    "pinnedInChannels": "Fästa i kanalerna",
+    "openChatRoom": "Öppna chattrummet",
+    "reportedTitle": "Anmälda samtal",
+    "noReported": "Inget samtal har anmälts.",
+    "recentInChannels": "Senaste meddelanden i kanalerna",
+    "settingsTitle": "Inställningar",
+    "settingsSub": "Avgifter, aviseringar och system"
   }
 }

@@ -9,6 +9,7 @@ export function SectionTabs() {
   const path = usePathname();
   const t = useTranslations("nav.pages");
   const s = SECTIONS.find((x) => x.id === sectionForPath(path))!;
+  if (s.pages.length < 2) return null;
   return (
     <div className="tabs" role="navigation" aria-label={t("sectionPages")}>
       {s.pages.map(([href, key], i) => {

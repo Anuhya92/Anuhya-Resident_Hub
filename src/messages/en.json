@@ -11,11 +11,11 @@
     "sections": {
       "home": "Home",
       "laundry": "Laundry",
-      "community": "Community",
+      "community": "Announcements",
       "messages": "Messages",
-      "people": "People & contacts",
+      "people": "Contacts",
       "fees": "Fees",
-      "information": "Information",
+      "information": "House info",
       "settings": "Settings"
     },
     "pages": {
@@ -34,7 +34,6 @@
       "meetings": "Meetings",
       "minutes": "Minutes",
       "flatChat": "Flat chat",
-      "myConversations": "My conversations",
       "directory": "Residents",
       "board": "Board",
       "otherContacts": "Contacts",
@@ -48,7 +47,11 @@
       "appQr": "App & QR code",
       "language": "Language",
       "notifications": "Notifications",
-      "account": "Account"
+      "account": "Account",
+      "chatRoom": "Chat room",
+      "contacts": "Contacts",
+      "residents": "Residents",
+      "scanQr": "Scan QR"
     }
   },
   "roles": {
@@ -199,7 +202,24 @@
     "checkIn": "Check in",
     "meetings": "Meetings",
     "emergency": "Emergency contacts",
-    "notifications": "Notification settings"
+    "notifications": "Notification settings",
+    "tagline": "One building. One connected community.",
+    "nextLaundry": "Your next laundry time",
+    "today": "Today",
+    "nothingBooked": "Nothing booked",
+    "outOfOrder": "{names} out of order.",
+    "checkInOrCancel": "Check in or cancel",
+    "bookAnother": "Book another",
+    "bookTime": "Book a time",
+    "forYou": "For you",
+    "importantNotice": "Important notice · {date}",
+    "read": "Read",
+    "notAnswered": "Your flat has not answered yet",
+    "reply": "Reply",
+    "newMessageFrom": "New message from {who}",
+    "theBoard": "the board",
+    "open": "Open",
+    "nothingForYou": "Nothing needs your attention right now."
   },
   "laundry": {
     "title": "Laundry",
@@ -340,20 +360,30 @@
     "minutesTitle": "Meeting minutes",
     "minutesSub": "Decisions from earlier meetings.",
     "noMinutes": "No minutes published.",
-    "openMinutes": "Open the document"
+    "openMinutes": "Open the document",
+    "pageTitle": "Announcements",
+    "pageSub": "Notices, meetings and minutes"
   },
   "messages": {
-    "title": "Flat chat",
-    "sub": "Talk to your neighbours. Only flat numbers are shown, never names.",
-    "openRooms": "Open conversations",
-    "newChat": "New conversation",
-    "noRooms": "No conversations yet.",
-    "privacyNote": "Messages are only visible to the flats in the conversation, and to the board if it was included.",
+    "title": "Chat room",
+    "sub": "One chat room for the whole building. Only flat numbers are shown, never names.",
+    "railLabel": "Channels and direct messages",
+    "channels": "Channels",
+    "directMessages": "Direct messages",
+    "newDm": "New direct message",
+    "newTitle": "New direct message",
+    "to": "To",
+    "topic": "Topic",
+    "floor": "Floor {floor}",
     "flat": "Flat {flat}",
     "board": "The board",
-    "removed": "Message removed",
-    "resolved": "Resolved",
-    "open": "Open",
+    "theBoard": "the board",
+    "message": "Message",
+    "messagePlaceholder": "Write politely and briefly.",
+    "sendMessage": "Send message",
+    "send": "Send",
+    "cancel": "Cancel",
+    "privacyNote": "Direct messages are private. Only the flats in them can read them, until one of you reports the conversation to the board.",
     "topics": {
       "water_leak": "Water leak",
       "noise": "Noise",
@@ -362,31 +392,45 @@
       "laundry": "Laundry",
       "other": "Other"
     },
-    "conversationsTitle": "My conversations",
-    "conversationsSub": "Everything your flat takes part in.",
-    "newTitle": "New conversation",
-    "newSub": "Start a chat with another flat or with the board.",
-    "topic": "Topic",
-    "chooseTopic": "Choose a topic",
-    "toFlats": "Flat to talk to",
-    "noFlat": "No specific flat",
-    "floor": "Floor {floor}",
-    "includeBoard": "Include the board",
-    "subject": "Subject (optional)",
-    "subjectPlaceholder": "For example: Noise after 22:00",
-    "message": "Message",
-    "messagePlaceholder": "Write politely and briefly.",
-    "send": "Send",
-    "howItWorks": "How it works",
-    "how1": "You write as flat {flat}. Your name is not shown.",
-    "how2": "Everyone living in the flat sees the conversation.",
-    "how3": "Be kind. The board can hide messages that break the rules.",
-    "how4": "In an emergency, call 112 instead.",
-    "writeReply": "Write a reply…",
-    "sendAsBoard": "Send as the board",
-    "allConversations": "All conversations",
+    "privateTopic": "Private · {topic}",
     "markResolved": "Mark as resolved",
-    "reopen": "Reopen"
+    "resolved": "Resolved",
+    "open": "Open",
+    "removed": "Message removed",
+    "you": "you",
+    "adminTag": "Admin",
+    "pinned": "Pinned",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "pinnedMessages": "Pinned",
+    "nothingPinned": "Nothing pinned in this channel yet.",
+    "usePin": "Use Pin next to a message.",
+    "jump": "Jump to message",
+    "close": "Close",
+    "members": "Members",
+    "admins": "Admins",
+    "residents": "Residents",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "chatLabel": "Chat messages",
+    "noMessages": "No messages yet. Start the conversation.",
+    "noChannels": "No channels yet.",
+    "messageTo": "Message {name}",
+    "messageChannel": "Message #{channel}",
+    "dmNote": "Only you and {who} can read this.",
+    "dmBoardNote": "A flat sent this to the board. Only that flat and the board can read it.",
+    "reportToBoard": "Report to the board",
+    "reported": "You reported it, so the board can read it too.",
+    "channelNote": "Everyone in the building can read and write here. Only admins can pin.",
+    "newChat": "New direct message",
+    "buildingTitle": "Chat room",
+    "channelTopics": {
+      "general": "Anything about the building",
+      "water-leaks": "Leaks and damp. Urgent faults: call 070-174 06 95",
+      "noise": "Noise, renovations and quiet hours",
+      "parking": "Visitor spaces, permits and bikes",
+      "lost-and-found": "Lost something or found something?"
+    }
   },
   "people": {
     "directoryTitle": "Residents",
@@ -407,7 +451,9 @@
     "noContacts": "No contacts added yet.",
     "emergencyTitle": "Emergency",
     "emergencySub": "Who to call when something is urgent.",
-    "emergencyBanner": "In danger to life, call 112 first."
+    "emergencyBanner": "In danger to life, call 112 first.",
+    "pageTitle": "Contacts",
+    "pageSub": "Who to call"
   },
   "fees": {
     "title": "Monthly fee",
@@ -459,7 +505,9 @@
     "whenToContact": "When to contact the treasurer",
     "contact1": "You think the amount is wrong.",
     "contact2": "You want to change to autogiro.",
-    "contact3": "You have a question about a payment."
+    "contact3": "You have a question about a payment.",
+    "pageTitle": "Fees",
+    "pageSub": "Your fee and how to pay it"
   },
   "information": {
     "rulesTitle": "Rules",
@@ -482,7 +530,9 @@
     "ios2": "Tap the share button.",
     "ios3": "Choose “Add to Home Screen”.",
     "android1": "Open the app in Chrome.",
-    "android2": "Tap the menu and choose “Install app”."
+    "android2": "Tap the menu and choose “Install app”.",
+    "pageTitle": "Information",
+    "pageSub": "Rules and practical information"
   },
   "search": {
     "title": "Search",
@@ -533,20 +583,23 @@
     "reminder": "Laundry reminder",
     "noReminder": "No reminder",
     "minutesBefore": "{n} minutes before",
-    "quietHours": "No push at night (22:00–07:00)"
+    "quietHours": "No push at night (22:00–07:00)",
+    "pageTitle": "Settings",
+    "pageSub": "Language, your account and notifications"
   },
   "admin": {
     "nav": {
       "dashboard": "Dashboard",
       "residents": "Residents",
       "laundry": "Laundry",
-      "community": "Community",
+      "community": "Announcements",
       "machines": "Machines",
       "messages": "Messages",
       "fees": "Fees",
       "contacts": "Contacts",
       "notifications": "Notifications",
-      "system": "System"
+      "system": "System",
+      "settings": "Settings"
     },
     "saved": "Saved.",
     "none": "Nothing here yet.",
@@ -639,7 +692,7 @@
     "reports": "Fault reports",
     "addMachine": "Add a machine",
     "messagesTitle": "Messages",
-    "messagesSub": "Moderate conversations. Hidden messages show as removed.",
+    "messagesSub": "Pinned messages and conversations that residents have reported.",
     "feesTitle": "Fees",
     "feesSub": "Rates and payment details. Payment records are for the treasurer only.",
     "rates": "Rates",
@@ -690,6 +743,13 @@
     "agendaEn": "Agenda (English)",
     "summarySv": "Summary (Swedish)",
     "summaryEn": "Summary (English)",
-    "bilingualNote": "Fill in at least one language. Residents see their own language and fall back to the other."
+    "bilingualNote": "Fill in at least one language. Residents see their own language and fall back to the other.",
+    "pinnedInChannels": "Pinned in channels",
+    "openChatRoom": "Open chat room",
+    "reportedTitle": "Reported conversations",
+    "noReported": "No conversation has been reported.",
+    "recentInChannels": "Latest messages in channels",
+    "settingsTitle": "Settings",
+    "settingsSub": "Fees, notifications and system"
   }
 }

@@ -105,8 +105,8 @@ export async function deleteRow(_: ActionState, f: FormData): Promise<ActionStat
   const table = str(f, "table");
   const map: Record<string, [AdminSection, string]> = {
     notices: ["community", "/admin/community"], meetings: ["community", "/admin/community"], meeting_minutes: ["community", "/admin/community"],
-    board_members: ["contacts", "/admin/contacts"], contacts: ["contacts", "/admin/contacts"],
-    laundry_machines: ["machines", "/admin/machines"], fee_rates: ["fees", "/admin/fees"],
+    board_members: ["contacts", "/admin/community"], contacts: ["contacts", "/admin/community"],
+    laundry_machines: ["machines", "/admin/laundry"], fee_rates: ["fees", "/admin/settings"],
   };
   const target = map[table];
   if (!target) return { ok: false, error: "ERR_UNKNOWN" };
@@ -119,18 +119,18 @@ export async function deleteRow(_: ActionState, f: FormData): Promise<ActionStat
 export async function addMachine(_: ActionState, f: FormData): Promise<ActionState> {
   const db = await ctx("machines");
   const { error } = await db.from("laundry_machines").insert({ name: str(f, "name"), kind: str(f, "kind"), sort: Number(str(f, "sort")) || 9 });
-  return error ? fail(error) : done("/admin/machines");
+  return error ? fail(error) : done("/admin/laundry");
 }
 export async function setMachineStatus(_: ActionState, f: FormData): Promise<ActionState> {
   const db = await ctx("machines");
   const { error } = await db.from("laundry_machines").update({ status: str(f, "status"), note: opt(f, "note"), updated_at: new Date().toISOString() }).eq("id", Number(str(f, "id")));
-  return error ? fail(error) : done("/admin/machines");
+  return error ? fail(error) : done("/admin/laundry");
 }
 export async function setReportStatus(_: ActionState, f: FormData): Promise<ActionState> {
   const db = await ctx("machines");
   const status = str(f, "status");
   const { error } = await db.from("machine_reports").update({ status, resolved_at: status === "resolved" ? new Date().toISOString() : null }).eq("id", str(f, "id"));
-  return error ? fail(error) : done("/admin/machines");
+  return error ? fail(error) : done("/admin/laundry");
 }
 
 // Messages -------------------------------------------------------------------
@@ -147,13 +147,13 @@ export async function addFeeRate(_: ActionState, f: FormData): Promise<ActionSta
     valid_from: str(f, "valid_from"), sek_per_sqm: Number(str(f, "sek_per_sqm").replace(",", ".")),
     change_pct: str(f, "change_pct") ? Number(str(f, "change_pct").replace(",", ".")) : null, note: str(f, "note"),
   });
-  return error ? fail(error) : done("/admin/fees");
+  return error ? fail(error) : done("/admin/settings");
 }
 export async function saveFeeSettings(_: ActionState, f: FormData): Promise<ActionState> {
   const db = await ctx("fees");
   const value = { due_day: "last", bankgiro: str(f, "bankgiro"), recipient: str(f, "recipient"), autogiro: f.get("autogiro") === "on", treasurer_email: str(f, "treasurer_email") };
   const { error } = await db.from("app_settings").upsert({ key: "fees", value, updated_at: new Date().toISOString() });
-  return error ? fail(error) : done("/admin/fees");
+  return error ? fail(error) : done("/admin/settings");
 }
 /** Treasurer only: row-level security rejects everyone else. */
 export async function recordPayment(_: ActionState, f: FormData): Promise<ActionState> {
@@ -164,7 +164,7 @@ export async function recordPayment(_: ActionState, f: FormData): Promise<Action
     flat_id: Number(str(f, "flat_id")), period, amount_sek: Number(str(f, "amount_sek").replace(",", ".")),
     paid_on: opt(f, "paid_on"), note: str(f, "note"), recorded_by: user!.id,
   }, { onConflict: "flat_id,period" });
-  return error ? fail(error) : done("/admin/fees");
+  return error ? fail(error) : done("/admin/settings");
 }
 
 // Contacts -------------------------------------------------------------------
@@ -175,21 +175,21 @@ export async function addBoardMember(_: ActionState, f: FormData): Promise<Actio
     name: str(f, "name"), role_title: str(f, "role_title"), flat_id: str(f, "flat_id") ? Number(str(f, "flat_id")) : null,
     phone: consent ? opt(f, "phone") : null, email: consent ? opt(f, "email") : null, consent, sort: Number(str(f, "sort")) || 9,
   });
-  return error ? fail(error) : done("/admin/contacts");
+  return error ? fail(error) : done("/admin/community");
 }
 export async function addContact(_: ActionState, f: FormData): Promise<ActionState> {
   const db = await ctx("contacts");
   const { error } = await db.from("contacts").insert({
     kind: str(f, "kind"), name: str(f, "name"), description: str(f, "description"), phone: opt(f, "phone"), email: opt(f, "email"), url: opt(f, "url"), sort: Number(str(f, "sort")) || 9,
   });
-  return error ? fail(error) : done("/admin/contacts");
+  return error ? fail(error) : done("/admin/community");
 }
 
 // Notifications --------------------------------------------------------------
 export async function retryDelivery(_: ActionState, f: FormData): Promise<ActionState> {
   const db = await ctx("notifications");
   const { error } = await db.from("notification_deliveries").update({ status: "queued", attempts: 0, error: null }).eq("id", str(f, "id"));
-  return error ? fail(error) : done("/admin/notifications");
+  return error ? fail(error) : done("/admin/settings");
 }
 
 // System ---------------------------------------------------------------------
@@ -198,5 +198,5 @@ export async function saveInfoPage(_: ActionState, f: FormData): Promise<ActionS
   const { error } = await db.from("info_pages").update({
     title_en: str(f, "title_en"), title_sv: str(f, "title_sv"), body_en: str(f, "body_en"), body_sv: str(f, "body_sv"),
   }).eq("slug", str(f, "slug"));
-  return error ? fail(error) : done("/admin/system");
+  return error ? fail(error) : done("/admin/settings");
 }

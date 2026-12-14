@@ -23,8 +23,8 @@ export default async function AdminDashboard() {
   const tiles = [
     { s: "residents", href: "/admin/residents", n: pending, label: t("pendingResidents") },
     { s: "laundry", href: "/admin/laundry", n: bookings, label: t("bookingsToday") },
-    { s: "machines", href: "/admin/machines", n: reports, label: t("openReports") },
-    { s: "notifications", href: "/admin/notifications", n: failed, label: t("failedDeliveries") },
+    { s: "machines", href: "/admin/laundry", n: reports, label: t("openReports") },
+    { s: "notifications", href: "/admin/settings", n: failed, label: t("failedDeliveries") },
   ].filter((x) => sections.includes(x.s as never));
   return (
     <>

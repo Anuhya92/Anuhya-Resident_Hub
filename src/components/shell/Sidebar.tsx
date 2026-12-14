@@ -25,12 +25,12 @@ export function Sidebar({ mode, buildingName, adminSections, userLine }: Props) 
         <div className="brf">{buildingName}</div>
         <span className="mode">{t("adminArea")}</span>
         <nav className="nav">
-          {ADMIN_NAV.filter((a) => adminSections.includes(a.section)).map((a) => {
+          {ADMIN_NAV.filter((a) => a.sections.some((x) => adminSections.includes(x))).map((a) => {
             const on = a.href === "/admin" ? path === "/admin" : path.startsWith(a.href);
             return (
               <Link key={a.href} href={a.href} className={on ? "on" : ""} aria-current={on ? "page" : undefined}>
                 <Icon name={a.icon} />
-                {ta(a.section)}
+                {ta(a.id)}
               </Link>
             );
           })}
@@ -59,9 +59,9 @@ export function Sidebar({ mode, buildingName, adminSections, userLine }: Props) 
               <Link href={s.pages[0][0]} className={open ? "on" : ""} aria-expanded={open}>
                 <Icon name={s.icon} />
                 {t(`sections.${s.id}`)}
-                <span className="chev" aria-hidden>{open ? "▾" : "▸"}</span>
+                {s.pages.length > 1 && <span className="chev" aria-hidden>{open ? "▾" : "▸"}</span>}
               </Link>
-              {open && (
+              {open && s.pages.length > 1 && (
                 <div className="sub">
                   {s.pages.map(([href, key]) => {
                     const on = path === href || (href !== "/" && href !== s.pages[0][0] && path.startsWith(href + "/"));

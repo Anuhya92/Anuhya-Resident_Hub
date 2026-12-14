@@ -36,12 +36,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       )}
       {meetings.length > 0 && (
         <Card icon="calendar" title={t("meetings")}>
-          <div className="list">{meetings.map((m) => <Link key={m.id} href="/community/meetings" className="li"><div className="grow"><b>{pick(locale, m.title, m.title_sv)}</b><div className="muted">{m.location}</div></div></Link>)}</div>
+          <div className="list">{meetings.map((m) => <Link key={m.id} href="/community" className="li"><div className="grow"><b>{pick(locale, m.title, m.title_sv)}</b><div className="muted">{m.location}</div></div></Link>)}</div>
         </Card>
       )}
       {pages.length > 0 && (
         <Card icon="information" title={t("info")}>
-          <div className="list">{pages.map((p) => <Link key={p.slug} href={p.kind === "building" ? "/information/building" : p.kind === "guide" ? "/information/app" : "/information"} className="li"><div className="grow"><b>{locale === "sv" ? p.title_sv : p.title_en}</b></div></Link>)}</div>
+          <div className="list">{pages.map((p) => <Link key={p.slug} href={p.kind === "building" ? "/information" : p.kind === "guide" ? "/information/app" : "/information"} className="li"><div className="grow"><b>{locale === "sv" ? p.title_sv : p.title_en}</b></div></Link>)}</div>
         </Card>
       )}
     </>

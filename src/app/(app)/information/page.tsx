@@ -1,34 +1,26 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { Card, Empty, PageHead } from "@/components/ui/Card";
-import { Markdown } from "@/components/ui/Markdown";
+import { getTranslations } from "next-intl/server";
+import { PageHead } from "@/components/ui/Card";
 import { SectionTabs } from "@/components/shell/SectionTabs";
 import { requireActive } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
-import type { InfoPage } from "@/lib/types";
+import { InfoRules } from "@/components/parts/InfoRules";
+import { InfoBuilding } from "@/components/parts/InfoBuilding";
+import { InfoApp } from "@/components/parts/InfoApp";
 
-export const metadata = { title: "Rules" };
+export const metadata = { title: "Information" };
 
-
-export default async function RulesPage() {
+/** House rules, the building and the app QR code on one page. */
+export default async function InformationPage() {
   await requireActive();
   const t = await getTranslations("information");
-  const locale = await getLocale();
-  const supabase = await createClient();
-  const { data } = await supabase.from("info_pages").select("*").eq("kind", "rules").order("sort");
-  const pages = (data ?? []) as InfoPage[];
   return (
     <>
-      <PageHead title={t("rulesTitle")} sub={t("rulesSub")} />
+      <PageHead title={t("pageTitle")} sub={t("pageSub")} />
       <SectionTabs />
-      {pages.length === 0 ? <Empty>{t("noPages")}</Empty> : (
-        <div className="grid2">
-          {pages.map((p) => (
-            <Card key={p.slug} icon={p.slug.includes("laundry") ? "laundry" : "book"} title={locale === "sv" ? p.title_sv : p.title_en}>
-              <Markdown text={locale === "sv" ? p.body_sv : p.body_en} />
-            </Card>
-          ))}
-        </div>
-      )}
+      <InfoRules embed />
+      <h2>{t("buildingTitle")}</h2>
+      <InfoBuilding embed />
+      <h2>{t("appTitle")}</h2>
+      <InfoApp embed />
     </>
   );
 }

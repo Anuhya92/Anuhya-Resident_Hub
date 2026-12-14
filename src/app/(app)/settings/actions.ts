@@ -46,7 +46,7 @@ export async function saveNotificationPrefs(_: ActionState, formData: FormData):
     reminder_minutes: minutes, quiet_hours: on("quiet_hours"),
   });
   if (error) return { ok: false, error: errorKey(error.message) };
-  revalidatePath("/settings/notifications");
+  revalidatePath("/settings");
   const t = await getTranslations("settings");
   return { ok: true, message: t("saved") };
 }
@@ -56,12 +56,12 @@ export async function savePushSubscription(sub: { endpoint: string; keys: { p256
   const { error } = await supabase.from("push_subscriptions").upsert(
     { user_id: u.id, endpoint: sub.endpoint, p256dh: sub.keys.p256dh, auth: sub.keys.auth, user_agent: userAgent.slice(0, 200) },
     { onConflict: "endpoint" });
-  revalidatePath("/settings/notifications");
+  revalidatePath("/settings");
   return { ok: !error };
 }
 
 export async function removePushSubscription(endpoint: string) {
   const { supabase } = await user();
   await supabase.from("push_subscriptions").delete().eq("endpoint", endpoint);
-  revalidatePath("/settings/notifications");
+  revalidatePath("/settings");
 }

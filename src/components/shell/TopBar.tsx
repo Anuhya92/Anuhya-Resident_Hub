@@ -102,7 +102,7 @@ export function TopBar({ userId, initials, name, subtitle, notifications, unread
                 </small>
               </Link>
             ))}
-            <Link href="/settings/notifications" className="item" onClick={() => setOpen(null)}>
+            <Link href="/settings" className="item" onClick={() => setOpen(null)}>
               <small>{t("notificationSettings")} →</small>
             </Link>
           </div>
@@ -118,7 +118,7 @@ export function TopBar({ userId, initials, name, subtitle, notifications, unread
               <b>{name}</b>
               <div className="muted">{subtitle}</div>
             </div>
-            <Link href="/settings/account" className="item" onClick={() => setOpen(null)}>{t("account")}</Link>
+            <Link href="/settings" className="item" onClick={() => setOpen(null)}>{t("account")}</Link>
             {isAdmin && <Link href="/admin" className="item" onClick={() => setOpen(null)}>{t("adminArea")}</Link>}
             <form action="/auth/signout" method="post">
               <button className="item" type="submit">{t("signOut")}</button>

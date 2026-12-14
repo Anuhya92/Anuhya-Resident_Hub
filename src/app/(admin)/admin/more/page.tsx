@@ -13,9 +13,9 @@ export default async function AdminMore() {
     <>
       <PageHead title={t("allSections")} />
       <div className="grid">
-        {ADMIN_NAV.filter((a) => sections.includes(a.section)).map((a) => (
+        {ADMIN_NAV.filter((a) => a.sections.some((x) => sections.includes(x))).map((a) => (
           <Link key={a.href} href={a.href} className="card" style={{ textDecoration: "none", color: "inherit", flexDirection: "row", alignItems: "center" }}>
-            <span className="ch"><span className="ic"><Icon name={a.icon} size={17} /></span></span><b>{t(`nav.${a.section}`)}</b>
+            <span className="ch"><span className="ic"><Icon name={a.icon} size={17} /></span></span><b>{t(`nav.${a.id}`)}</b>
           </Link>
         ))}
       </div>
