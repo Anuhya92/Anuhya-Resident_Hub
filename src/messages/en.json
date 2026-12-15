@@ -12,7 +12,7 @@
       "home": "Home",
       "laundry": "Laundry",
       "community": "Announcements",
-      "messages": "Messages",
+      "messages": "Chat room",
       "people": "Contacts",
       "fees": "Fees",
       "information": "House info",
@@ -108,7 +108,8 @@
     "ERR_TOPIC": "Choose a topic.",
     "ERR_MESSAGE": "Write a message.",
     "ERR_CHAT_TARGET": "Choose a flat or include the board.",
-    "ERR_TOO_LONG": "The message is too long."
+    "ERR_TOO_LONG": "The message is too long.",
+    "ERR_EDIT_EXPIRED": "Messages can only be edited for 15 minutes."
   },
   "auth": {
     "loginTitle": "Welcome back",
@@ -430,7 +431,14 @@
       "noise": "Noise, renovations and quiet hours",
       "parking": "Visitor spaces, permits and bikes",
       "lost-and-found": "Lost something or found something?"
-    }
+    },
+    "edit": "Edit",
+    "delete": "Delete",
+    "more": "Message options",
+    "save": "Save",
+    "edited": "edited",
+    "deletedMsg": "This message was deleted",
+    "confirmDelete": "Delete this message for everyone?"
   },
   "people": {
     "directoryTitle": "Residents",
@@ -579,13 +587,14 @@
     "catNotices": "Notices",
     "catMeetings": "Meetings",
     "catLaundry": "Laundry and machines",
-    "catChat": "Chat messages",
+    "catChat": "Direct messages",
     "reminder": "Laundry reminder",
     "noReminder": "No reminder",
     "minutesBefore": "{n} minutes before",
     "quietHours": "No push at night (22:00–07:00)",
     "pageTitle": "Settings",
-    "pageSub": "Language, your account and notifications"
+    "pageSub": "Language, your account and notifications",
+    "catChatPublic": "Chat room channels (one alert until you open it)"
   },
   "admin": {
     "nav": {
@@ -594,7 +603,7 @@
       "laundry": "Laundry",
       "community": "Announcements",
       "machines": "Machines",
-      "messages": "Messages",
+      "messages": "Chat room",
       "fees": "Fees",
       "contacts": "Contacts",
       "notifications": "Notifications",
@@ -691,7 +700,7 @@
     "machines": "Machines",
     "reports": "Fault reports",
     "addMachine": "Add a machine",
-    "messagesTitle": "Messages",
+    "messagesTitle": "Chat room",
     "messagesSub": "Pinned messages and conversations that residents have reported.",
     "feesTitle": "Fees",
     "feesSub": "Rates and payment details. Payment records are for the treasurer only.",

@@ -1,4 +1,4 @@
-
+/** Illustration of the building with the resident's own flat highlighted (7 floors × 4 flats). */
 export function HeroArt({ flat, label }: { flat: number | null; label: string }) {
   const cols = [152, 186, 220, 254];
   const floor = flat ? Math.floor(flat / 100) : 0;

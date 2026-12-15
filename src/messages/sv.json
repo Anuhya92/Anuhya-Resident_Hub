@@ -12,7 +12,7 @@
       "home": "Hem",
       "laundry": "Tvätt",
       "community": "Anslag",
-      "messages": "Meddelanden",
+      "messages": "Chattrum",
       "people": "Kontakter",
       "fees": "Avgift",
       "information": "Om huset",
@@ -108,7 +108,8 @@
     "ERR_TOPIC": "Välj ett ämne.",
     "ERR_MESSAGE": "Skriv ett meddelande.",
     "ERR_CHAT_TARGET": "Välj en lägenhet eller ta med styrelsen.",
-    "ERR_TOO_LONG": "Meddelandet är för långt."
+    "ERR_TOO_LONG": "Meddelandet är för långt.",
+    "ERR_EDIT_EXPIRED": "Meddelanden kan bara redigeras i 15 minuter."
   },
   "auth": {
     "loginTitle": "Välkommen tillbaka",
@@ -430,7 +431,14 @@
       "noise": "Buller, renoveringar och tysta timmar",
       "parking": "Besöksplatser, tillstånd och cyklar",
       "lost-and-found": "Har du tappat eller hittat något?"
-    }
+    },
+    "edit": "Redigera",
+    "delete": "Ta bort",
+    "more": "Meddelandealternativ",
+    "save": "Spara",
+    "edited": "redigerad",
+    "deletedMsg": "Meddelandet är borttaget",
+    "confirmDelete": "Ta bort meddelandet för alla?"
   },
   "people": {
     "directoryTitle": "Boende",
@@ -579,13 +587,14 @@
     "catNotices": "Anslag",
     "catMeetings": "Möten",
     "catLaundry": "Tvätt och maskiner",
-    "catChat": "Chattmeddelanden",
+    "catChat": "Direktmeddelanden",
     "reminder": "Påminnelse om tvättid",
     "noReminder": "Ingen påminnelse",
     "minutesBefore": "{n} minuter före",
     "quietHours": "Ingen push på natten (22.00–07.00)",
     "pageTitle": "Inställningar",
-    "pageSub": "Språk, ditt konto och aviseringar"
+    "pageSub": "Språk, ditt konto och aviseringar",
+    "catChatPublic": "Chattrummets kanaler (en avisering tills du öppnar)"
   },
   "admin": {
     "nav": {
@@ -594,7 +603,7 @@
       "laundry": "Tvätt",
       "community": "Anslag",
       "machines": "Maskiner",
-      "messages": "Meddelanden",
+      "messages": "Chattrum",
       "fees": "Avgifter",
       "contacts": "Kontakter",
       "notifications": "Notiser",
@@ -691,7 +700,7 @@
     "machines": "Maskiner",
     "reports": "Felanmälningar",
     "addMachine": "Lägg till maskin",
-    "messagesTitle": "Meddelanden",
+    "messagesTitle": "Chattrum",
     "messagesSub": "Fästa meddelanden och samtal som boende har anmält.",
     "feesTitle": "Avgifter",
     "feesSub": "Taxor och betalningsuppgifter. Betalningsuppgifter är bara för kassören.",

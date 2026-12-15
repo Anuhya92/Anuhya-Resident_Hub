@@ -85,3 +85,21 @@ export async function reportRoom(_: ActionState, formData: FormData): Promise<Ac
   revalidatePath("/messages");
   return { ok: true };
 }
+
+/** Edits your own message (database allows the sender, for 15 minutes). */
+export async function editMessage(_: ActionState, formData: FormData): Promise<ActionState> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("edit_message", { p_id: String(formData.get("id")), p_body: String(formData.get("body") ?? "") });
+  if (error) return { ok: false, error: errorKey(error.message) };
+  revalidatePath("/messages");
+  return { ok: true, at: Date.now() };
+}
+
+/** Deletes your own message (or any message, for an admin). The text is removed, a notice stays. */
+export async function deleteMessage(_: ActionState, formData: FormData): Promise<ActionState> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("delete_message", { p_id: String(formData.get("id")) });
+  if (error) return { ok: false, error: errorKey(error.message) };
+  revalidatePath("/messages");
+  return { ok: true };
+}

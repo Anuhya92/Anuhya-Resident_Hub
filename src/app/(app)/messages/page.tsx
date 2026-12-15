@@ -10,12 +10,14 @@ import { formatDateTime } from "@/lib/time";
 import type { ChatMessage, ChatRoom } from "@/lib/types";
 import { pinMessage, reportRoom, setRoomStatus, startChat } from "./actions";
 import { ChatComposer } from "./ChatComposer";
+import { MessageMenu } from "./MessageMenu";
 import { RoomLive } from "./RoomLive";
 
 export const metadata = { title: "Chat room" };
 
 const FEED_ID = "chatbox";
 const GROUP_MS = 5 * 60 * 1000;
+const EDIT_MS = 15 * 60 * 1000;
 const UUID = /^[0-9a-f-]{36}$/i;
 
 type Search = { c?: string; dm?: string; new?: string; panel?: string; flat?: string; topic?: string };
@@ -53,10 +55,15 @@ export default async function ChatRoomPage({ searchParams }: { searchParams: Pro
   const { data: rows } = room
     ? await supabase.from("chat_messages").select("*").eq("room_id", room.id).order("created_at", { ascending: false }).limit(200)
     : { data: [] };
+  if (room) {
+    const url = dm ? `/messages?dm=${room.id}` : `/messages?c=${channel?.channel}`;
+    await supabase.from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", profile.id).eq("url", url).is("read_at", null);
+  }
   const messages = ((rows ?? []) as ChatMessage[]).reverse();
-  const pins = messages.filter((m) => m.pinned && !m.hidden).sort((a, b) => (a.pinned_at ?? "").localeCompare(b.pinned_at ?? ""));
+  const pins = messages.filter((m) => m.pinned && !m.hidden && !m.deleted_at).sort((a, b) => (a.pinned_at ?? "").localeCompare(b.pinned_at ?? ""));
   const lastPin = pins[pins.length - 1];
 
+  const nowMs = Date.now();
   const dayKey = (iso: string) => formatDateTime(iso, "en", { year: "numeric", month: "2-digit", day: "2-digit" });
   const today = dayKey(new Date().toISOString());
   const yesterday = dayKey(new Date(Date.now() - 86_400_000).toISOString());
@@ -109,10 +116,18 @@ export default async function ChatRoomPage({ searchParams }: { searchParams: Pro
             <div>
               {m.pinned && <div className="pinned-label"><Pin size={12} aria-hidden />{t("pinned")}</div>}
               {first && <div className="who">{author(m)}<time dateTime={m.created_at}>{timeOf(m.created_at)}</time></div>}
-              <p>{m.hidden ? <i>{t("removed")}</i> : m.body}</p>
+              {m.deleted_at ? <p className="gone">{t("deletedMsg")}</p> : <p>{m.hidden ? <i>{t("removed")}</i> : m.body}{m.edited_at && <span className="edited">({t("edited")})</span>}</p>}
             </div>
-            <div>
-              {pinnable && !m.hidden && (
+            <div style={{ display: "flex", gap: 2, alignItems: "center" }}>
+              {!m.deleted_at && !m.hidden && (m.sender_id === profile.id || canPin) && (
+                <MessageMenu
+                  id={m.id}
+                  body={m.body}
+                  canEdit={m.sender_id === profile.id && nowMs - new Date(m.created_at).getTime() < EDIT_MS}
+                  canDelete
+                />
+              )}
+              {pinnable && !m.hidden && !m.deleted_at && (
                 <ActionForm action={pinMessage} className="inline-form">
                   <input type="hidden" name="id" value={m.id} />
                   <input type="hidden" name="pin" value={m.pinned ? "0" : "1"} />

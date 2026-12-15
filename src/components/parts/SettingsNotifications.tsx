@@ -15,7 +15,7 @@ export async function SettingsNotifications({ embed = false }: { embed?: boolean
     supabase.from("notification_preferences").select("*").eq("user_id", p.id).maybeSingle(),
     supabase.from("push_subscriptions").select("id", { count: "exact", head: true }).eq("user_id", p.id),
   ]);
-  const n = data ?? { push_enabled: true, email_enabled: true, notices: true, meetings: true, laundry: true, chat: true, reminder_minutes: 30, quiet_hours: true };
+  const n = data ?? { push_enabled: true, email_enabled: true, notices: true, meetings: true, laundry: true, chat: true, chat_public: true, reminder_minutes: 30, quiet_hours: true };
   const box = (name: string, label: string, v: boolean) => (
     <label className="check"><input type="checkbox" name={name} defaultChecked={v} /><span>{label}</span></label>
   );
@@ -37,6 +37,7 @@ export async function SettingsNotifications({ embed = false }: { embed?: boolean
             {box("meetings", t("catMeetings"), n.meetings)}
             {box("laundry", t("catLaundry"), n.laundry)}
             {box("chat", t("catChat"), n.chat)}
+            {box("chat_public", t("catChatPublic"), n.chat_public)}
             <label className="f">
               {t("reminder")}
               <select className="t" name="reminder_minutes" defaultValue={n.reminder_minutes}>

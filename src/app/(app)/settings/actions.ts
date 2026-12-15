@@ -42,7 +42,7 @@ export async function saveNotificationPrefs(_: ActionState, formData: FormData):
   const { supabase, user: u } = await user();
   const { error } = await supabase.from("notification_preferences").upsert({
     user_id: u.id, push_enabled: on("push_enabled"), email_enabled: on("email_enabled"),
-    notices: on("notices"), meetings: on("meetings"), laundry: on("laundry"), chat: on("chat"),
+    notices: on("notices"), meetings: on("meetings"), laundry: on("laundry"), chat: on("chat"), chat_public: on("chat_public"),
     reminder_minutes: minutes, quiet_hours: on("quiet_hours"),
   });
   if (error) return { ok: false, error: errorKey(error.message) };
