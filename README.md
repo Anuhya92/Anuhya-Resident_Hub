@@ -77,6 +77,7 @@ You do this once per Supabase project. All tables, rules and functions are SQL f
 7. In **Project Settings → API Keys** copy the project URL, the publishable key and the secret key into `.env.local` (section 4).
 
 Already set the database up by hand in the SQL Editor? Then do not run step 3 again, because the migrations would run twice. Add only new migration files, one by one, with `npx supabase@latest db query --remote -f supabase/migrations/<file>.sql`.
+   (The newest one, `20261216000000_service_role_execute.sql`, lets the scheduled job run; without it `/api/cron/dispatch` answers "permission denied for function run_laundry_jobs".)
 
 **First administrator.** Sign up in the app, then make that account the admin:
 
